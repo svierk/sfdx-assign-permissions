@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false # the GITHUB_TOKEN is not needed after the checkout - don't leave it in .git/config
 
       - name: Install SF CLI
-        uses: svierk/sfdx-cli-setup@v1.1.3
+        uses: svierk/sfdx-cli-setup@v1.2.0
 
       - name: Authorize DevHub
         uses: svierk/sfdx-login@v1.4.3
@@ -34,14 +34,14 @@ jobs:
 
       - name: Create Scratch Org
         id: scratch
-        uses: svierk/sfdx-create-scratch-org@v1.3.2
+        uses: svierk/sfdx-create-scratch-org@v1.4.0
         with:
           target-dev-hub: devhub
           definition-file: config/project-scratch-def.json
           duration-days: 1
 
       - name: Deploy Metadata
-        uses: svierk/sfdx-deploy@v1.2.2
+        uses: svierk/sfdx-deploy@v1.6.0
         with:
           source-dir: force-app
           target-org: ${{ steps.scratch.outputs.username }}
